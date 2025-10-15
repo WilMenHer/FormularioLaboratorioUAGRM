@@ -10,7 +10,9 @@ import FooterComp from "../components/FooterComp.vue"
 import DataTable from "primevue/datatable"
 import Column from "primevue/column"
 import Dropdown from "primevue/dropdown"
+import { useToast } from "primevue"
 
+const toast = useToast()
 const loanStore = useLoanStore()
 
 const laboratorioOpciones = ref([
@@ -56,7 +58,12 @@ const handleSubmit = async () => {
     !formData.laboratorioOrigen ||
     !formData.horaEntrega
   ) {
-    alert("Por favor, complete los campos obligatorios");
+    toast.add({
+      severity: 'warn',
+      summary: 'Campos incompletos',
+      detail: 'Por favor, complete todos los campos obligatorios.',
+      life: 4000
+    })
     return;
   }
 
@@ -80,10 +87,21 @@ const handleSubmit = async () => {
 
   try {
     const saved = await loanStore.addLoan(dataToSend);
-    alert("Solicitud registrada");
+    toast.add ({
+      severity: 'success',
+      summary: 'Solicitud registrada',
+      detail: 'Se registro la solicitud correctamente',
+      life: 3000
+    })
   } catch (err) {
     console.error(err);
-    alert("Error al registrar la solicitud.");
+    toast.add ({
+      severity: 'error',
+      summary: 'Error',
+      detail: 'No se pudo registrar.',
+      life: 4000
+    })
+
   }
 };
 
@@ -91,7 +109,7 @@ const handleSubmit = async () => {
 
 <template>
   <HeaderComp />
-
+  <Toast/>
   <div class="form-container">
     <Card>
       <template #title>

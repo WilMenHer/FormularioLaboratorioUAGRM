@@ -1,11 +1,13 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import { registrarPrestamo, api } from "../services/api";
+import { useToast } from "primevue/usetoast"; 
 
 export const useLoanStore = defineStore("loanStore", () => {
     const loans = ref([]); 
     const historicalLoans = ref([]); 
     const isHistoryMode = ref(false); 
+    const toast = useToast(); 
 
     // FUNCIONES DE CARGA
 
@@ -63,8 +65,7 @@ export const useLoanStore = defineStore("loanStore", () => {
             historicalLoans.value.push(saved); 
             return saved;
         } catch (err) {
-            console.error("Error addLoan:", err);
-            throw err;
+            toast.add({ severity: 'error', summary: 'ERROR', detail: 'No guardado', life: 4000 });
         }
     };
 
