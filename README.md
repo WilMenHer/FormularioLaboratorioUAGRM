@@ -1,6 +1,7 @@
 # Sistema de Gestión y Prestamo de Equipos del Laboratorio de Electromecanica UAGRM
 
-## Descripcion 
+## Descripcion
+
 - Este sistema de gestión de prestamos de equipo para la Universidad Autonóma Gabriel René Moreno permite registrar el prestamo de equipos, tener un control de los equipos prestados, ademas tener un registro de todos los prestamos.
 - Fue diseñado para los auxiliares de laboratorio para que estos tengan una forma mas sencilla, moderna y rapida de controlar los prestamos de los equipos del laboratorio.
 - Este sistema fue desarrollado a partir de un código base previo del sistema de gestión de laboratorio.
@@ -100,5 +101,5 @@ form_lab_electro-test1/
 
 - Para reportar errores o solicitar mejoras contactar a:
 - *Correo:* williammenacho2000@gmail.com
-- *Correo*  laboratorioiidea@gmail.com
+- *Correo:*  laboratorioiidea@gmail.com
 
