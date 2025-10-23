@@ -52,7 +52,7 @@ Con el codigo completo y con una consola abierta en el directorio del codigo:
     npm run dev    
     ```
 ## Estructura del proyecto
-
+```
 form_lab_electro-test1/
 │
 ├── backend/
@@ -82,7 +82,7 @@ form_lab_electro-test1/
 │
 ├── build/
 └── README.md
-
+```
 ## Funciones Principales
 
 - *Solicitudes de préstamos de equipos:* Registro y solicitud de datos del alumno, fecha, hora y detalles del equipo para el préstamo.
